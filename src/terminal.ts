@@ -13,7 +13,7 @@ export const MARKS = { ask: '?', pointer: '❯', success: '✔', picked: '›', 
 const GUTTER = '  ';
 
 /** A stream the commands write to; a TTY says through `hasColors()` whether it shows colour. */
-export interface TextStream {
+interface TextStream {
   write(text: string): unknown;
   hasColors?: () => boolean;
 }
@@ -29,7 +29,7 @@ const SGR = {
   red: [31, 39],
 } as const;
 
-export type Styles = Record<keyof typeof SGR, Paint>;
+type Styles = Record<keyof typeof SGR, Paint>;
 
 /** The styles for `stream`: SGR sequences when it shows colour, the text as it is otherwise. */
 export function stylesFor(stream: TextStream): Styles {

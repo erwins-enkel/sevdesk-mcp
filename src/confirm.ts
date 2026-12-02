@@ -26,7 +26,7 @@ const DOCUMENT_PATH = /^\/(Order|Invoice|CreditNote|Voucher)\/\d+(?=\/|$)/;
  * it: its kind, number, date (ISO 8601) and amount (numbers with the currency code). `recipient` is
  * the mail address of a send, else the document's addressee; `subject` the mail subject.
  */
-export interface Preview {
+interface Preview {
   method: string;
   path: string;
   query?: Record<string, string>;

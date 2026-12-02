@@ -58,7 +58,7 @@ export function commit(repo: string, subject: string, files: Record<string, stri
   git(repo, 'commit', '--quiet', '-m', subject);
 }
 
-export interface Fixture {
+interface Fixture {
   dir: string;
   origin: string;
   checkout: string;

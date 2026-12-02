@@ -4,7 +4,7 @@ import { type Readable, Writable } from 'node:stream';
 import { MARKS, stylesFor, widthOf } from './terminal.ts';
 
 /** The outcome of a menu: the index of the chosen item, `back` (Esc or q), or undefined (Ctrl+C). */
-export type Choice = number | 'back' | undefined;
+type Choice = number | 'back' | undefined;
 
 // What the named keys do in a menu. A lone Esc comes as meta + escape.
 const MENU_KEYS = new Map<string, 'up' | 'down' | 'pick' | 'back'>([
