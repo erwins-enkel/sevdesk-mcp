@@ -2,7 +2,7 @@ import { homedir } from 'node:os';
 import { join, posix, win32 } from 'node:path';
 
 /** The local directories (decision 13), each already ending in the app's own folder. */
-export interface LocalDirs {
+interface LocalDirs {
   /** Holds the config file. */
   config: string;
   /** Data and state: for the audit log and the update-check cache. */

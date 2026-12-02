@@ -71,7 +71,7 @@ export type HostFunction = (args: unknown[], signal: AbortSignal) => Promise<unk
  * and returns a string, or undefined, at once, not as a promise. It reaches nothing outside the host
  * and must not throw.
  */
-export interface SyncHostFunction {
+interface SyncHostFunction {
   sync: (args: unknown[]) => string | undefined;
 }
 
@@ -79,7 +79,7 @@ export interface SyncHostFunction {
  * Host functions by global object, e.g. `{ sevdesk: { request } }` for `sevdesk.request`; a method
  * may be a synchronous helper instead.
  */
-export type Host = Record<string, Record<string, HostFunction | SyncHostFunction>>;
+type Host = Record<string, Record<string, HostFunction | SyncHostFunction>>;
 
 /** What a run produced: the return value as JSON text (`undefined` when there is none) or an error. */
 export type SandboxOutcome = { console: string[]; consoleCut: boolean } & (

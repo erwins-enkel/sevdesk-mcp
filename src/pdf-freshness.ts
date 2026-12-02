@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
  * when it was created and when the document last changed (UTC ISO 8601, null when unknown), and
  * `stale` when a draft changed after its PDF was created.
  */
-export interface PdfFreshness {
+interface PdfFreshness {
   sha256: string;
   pdfCreated: string | null;
   documentUpdated: string | null;

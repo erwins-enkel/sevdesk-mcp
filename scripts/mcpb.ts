@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { packExtension } from '@anthropic-ai/mcpb/cli';
 
 /** The fields of package.json the bundle and its manifest are made from. */
-export interface PackageJson {
+interface PackageJson {
   name: string;
   version: string;
   description: string;

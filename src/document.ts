@@ -101,7 +101,7 @@ const READS = {
 >;
 
 /** The document types `getDocument` reads. */
-export type ReadableType = keyof typeof READS;
+type ReadableType = keyof typeof READS;
 
 /** The call that lists the positions of document `id` of `type`: its path and filter query. */
 export function positionsCall(type: ReadableType, id: string): { path: string; query: Query } {

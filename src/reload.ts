@@ -31,7 +31,7 @@ interface Child {
   replayed?: () => void;
 }
 
-export interface ReloadOptions {
+interface ReloadOptions {
   /** The real server's command line: the executable, then its arguments. */
   command: string[];
   /** The directories whose newest file marks the build a child runs. */
