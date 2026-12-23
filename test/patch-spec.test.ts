@@ -193,5 +193,5 @@ test('the embedded spec has every change of spec/patches.json in effect', () => 
   };
 
   expect(patches.length).toBeGreaterThan(0);
-  expect(() => applyPatches(spec as Json, inverse)).not.toThrow();
+  expect(() => applyPatches(spec, inverse)).not.toThrow();
 });
