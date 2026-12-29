@@ -57,7 +57,7 @@
     "@types/node": "26.6.12",
     "@typescript/typescript6": "6.0.2",
     "eslint": "10.17.0",
-    "fallow": "3.59.0",
+    "fallow": "4.0.1",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "pdfjs-dist": "6.5.438",
