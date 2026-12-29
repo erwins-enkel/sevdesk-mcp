@@ -638,23 +638,33 @@ interface SpecSchema {
   items?: SpecSchema;
 }
 
+type SpecPaths = Record<string, { get?: SpecOperation; post?: unknown }>;
+
+function listedProperties(spec: SpecPaths, path: string | undefined) {
+  const get = path === undefined ? undefined : spec[path]?.get;
+  return get?.responses['200']?.content['application/json']?.schema.properties?.objects?.items
+    ?.properties;
+}
+
+function postOperation(spec: SpecPaths, path: string | undefined) {
+  return path === undefined ? undefined : spec[path]?.post;
+}
+
 test("savePdf covers exactly the spec's getPdf documents, each with its number field and a reversible render", () => {
   const spec = JSON.parse(
     readFileSync(new URL('../spec/sevdesk-openapi.json', import.meta.url), 'utf8'),
-  ) as { paths: Record<string, { get?: SpecOperation; post?: unknown }> };
+  ) as { paths: SpecPaths };
   const paths = Object.keys(spec.paths);
 
   const types = paths.flatMap((path) => /^\/(\w+)\/\{\w+\}\/getPdf$/.exec(path)?.[1] ?? []);
   expect(types.sort()).toEqual(Object.keys(PDF_TYPES).sort());
   for (const [type, field] of Object.entries(PDF_TYPES)) {
     const path = paths.find((candidate) => new RegExp(`^/${type}/\\{\\w+\\}$`).test(candidate));
-    const get = path === undefined ? undefined : spec.paths[path]?.get;
-    const schema = get?.responses['200']?.content['application/json']?.schema;
-    expect(schema?.properties?.objects?.items?.properties, type).toHaveProperty(field);
+    expect(listedProperties(spec.paths, path), type).toHaveProperty(field);
     const render = paths.find((candidate) =>
       new RegExp(`^/${type}/\\{\\w+\\}/render$`).test(candidate),
     );
-    expect(render === undefined ? undefined : spec.paths[render]?.post, type).toBeDefined();
+    expect(postOperation(spec.paths, render), type).toBeDefined();
     expect(OPERATIONS[`POST ${String(render)}`], type).toBe('reversible');
   }
 });
